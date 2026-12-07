@@ -1,0 +1,16 @@
+{
+  "name": "gym-tracker",
+  "version": "1.0.0",
+  "description": "Responsywna aplikacja webowa (mobile-first) do rejestrowania treningów siłowych z lokalną bazą SQLite",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning src/server.mjs",
+    "dev": "node --watch --no-warnings=ExperimentalWarning src/server.mjs",
+    "test": "node --test --no-warnings=ExperimentalWarning tests/*.test.mjs",
+    "build:apk": "bash android/build-apk.sh"
+  }
+}

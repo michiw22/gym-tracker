@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0f13" />
+    <meta
+      name="description"
+      content="Gym Tracker — nowoczesny, mobilny dziennik treningów siłowych z bazą ćwiczeń, stoperem przerw, historią, wykresami e1RM i objętości oraz kopią JSON."
+    />
+    <title>Gym Tracker — Dziennik Treningów Siłowych</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f97316'/%3E%3Cpath d='M7 13v6M10 10v12M22 10v12M25 13v6M10 16h12' stroke='%230d0f13' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="top-bar" role="banner">
+        <div class="top-bar-inner">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
+              </svg>
+            </span>
+            <span class="brand-name">Gym Tracker</span>
+          </div>
+
+          <nav class="desktop-nav" aria-label="Nawigacja główna">
+            <button type="button" class="nav-link" data-tab="workout" id="desktop-nav-workout">Trening</button>
+            <button type="button" class="nav-link" data-tab="history" id="desktop-nav-history">Historia</button>
+            <button type="button" class="nav-link" data-tab="progress" id="desktop-nav-progress">Progres</button>
+            <button type="button" class="nav-link" data-tab="exercises" id="desktop-nav-exercises">Ćwiczenia</button>
+            <button type="button" class="nav-link" data-tab="settings" id="desktop-nav-settings">Kopia i opcje</button>
+          </nav>
+
+          <div class="top-actions">
+            <button
+              type="button"
+              id="header-timer-btn"
+              class="icon-pill-btn"
+              title="Otwórz stoper przerwy"
+              aria-label="Otwórz stoper przerwy"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" />
+              </svg>
+              <span id="header-timer-label" class="mono">Stoper</span>
+            </button>
+
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="icon-btn"
+              title="Przełącz motyw jasny/ciemny"
+              aria-label="Przełącz motyw jasny lub ciemny"
+            ></button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" role="main" aria-live="polite"></main>
+
+      <!-- Pływający stoper przerwy -->
+      <aside id="rest-timer-root" class="rest-timer-root hidden" aria-label="Stoper przerwy"></aside>
+
+      <!-- Mobilna dolna nawigacja -->
+      <nav class="bottom-nav" aria-label="Nawigacja mobilna">
+        <button type="button" class="bottom-nav-btn" data-tab="workout" id="mobile-nav-workout">
+          <span class="nav-icon" data-icon="dumbbell"></span>
+          <span>Trening</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="history" id="mobile-nav-history">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span>Historia</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="progress" id="mobile-nav-progress">
+          <span class="nav-icon" data-icon="chart"></span>
+          <span>Progres</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="exercises" id="mobile-nav-exercises">
+          <span class="nav-icon" data-icon="list"></span>
+          <span>Ćwiczenia</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-tab="settings" id="mobile-nav-settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span>Kopia</span>
+        </button>
+      </nav>
+
+      <!-- Warstwa modali i powiadomień -->
+      <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+      <div id="toast-root" class="toast-root" aria-live="assertive" aria-atomic="true"></div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
